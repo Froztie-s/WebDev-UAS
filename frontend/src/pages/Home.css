@@ -1,22 +1,29 @@
 .home {
   width: 100%;
   min-height: 100vh;
-  background: #f2f3f7;
+  background: #f8f9fa;
+  overflow-x: hidden;
 }
 
 .hero-wrapper {
   position: relative;
   width: 100%;
-  max-width: 1400px;
-  margin: 32px auto 120px;
-  padding: 0 18px;
-  height: 82vh;
+  height: 75vh;
+  min-height: 500px;
+}
+
+.content-section {
+  padding-top: 180px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-left: 40px;
+  padding-right: 40px;
+  box-sizing: border-box;
 }
 
 .results-section {
   animation: fadeIn 0.4s ease-out;
-  margin-top: 60px;
-  padding: 0 24px;
+  margin-bottom: 60px;
 }
 
 @keyframes fadeIn {
@@ -29,21 +36,25 @@
 }
 
 @media (max-width: 1024px) {
-  .hero-wrapper {
-    height: 90vh;
-    margin: 20px auto 100px;
+  .content-section {
+    padding-top: 160px;
+    padding-left: 24px;
+    padding-right: 24px;
   }
 }
 
 @media (max-width: 768px) {
   .hero-wrapper {
-    padding: 0 12px;
-    margin: 12px auto 70px;
-    height: auto;
-    min-height: 86vh;
+    height: 60vh;
+  }
+
+  .content-section {
+    padding-top: 100px;
+    padding-left: 16px;
+    padding-right: 16px;
   }
 
   .results-section {
-    padding: 0 12px;
+    margin-bottom: 40px;
   }
 }
