@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Flight Results</title>
+</head>
+<body>
+    <h1>Flight Results</h1>
+    {% for flight in flights %}
+    <div style="border:1px solid #ccc; padding:10px; margin:10px;">
+        <h3>Airline: {{ flight.validatingAirlineCodes.0 }}</h3>
+        <p>Price: {{ flight.price.total }} {{ flight.price.currency }}</p>
+        
+        <!-- Iterating segments to show details -->
+        {% for itinerary in flight.itineraries %}
+            {% for segment in itinerary.segments %}
+            <p>{{ segment.departure.iataCode }} -> {{ segment.arrival.iataCode }} on {{ segment.departure.at }}</p>
+            {% endfor %}
+        {% endfor %}
+        
+        <!-- Form to POST data to Booking Page -->
+        <form action="{% url 'flight_booking' %}" method="post">
+            {% csrf_token %}
+            <input type="hidden" name="flight_id" value="{{ flight.id }}">
+            <input type="hidden" name="price" value="{{ flight.price.total }}">
+            <input type="hidden" name="airline" value="{{ flight.validatingAirlineCodes.0 }}">
+            <button type="submit">Select This Flight</button>
+        </form>
+    </div>
+    {% empty %}
+    <p>No flights found.</p>
+    {% endfor %}
+</body>
+</html>

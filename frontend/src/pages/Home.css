@@ -1,0 +1,49 @@
+.home {
+  width: 100%;
+  min-height: 100vh;
+  background: #f2f3f7;
+}
+
+.hero-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 1400px;
+  margin: 32px auto 120px;
+  padding: 0 18px;
+  height: 82vh;
+}
+
+.results-section {
+  animation: fadeIn 0.4s ease-out;
+  margin-top: 60px;
+  padding: 0 24px;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 1024px) {
+  .hero-wrapper {
+    height: 90vh;
+    margin: 20px auto 100px;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-wrapper {
+    padding: 0 12px;
+    margin: 12px auto 70px;
+    height: auto;
+    min-height: 86vh;
+  }
+
+  .results-section {
+    padding: 0 12px;
+  }
+}
